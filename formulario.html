@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Captura del Proyecto — LOUISIANA 203</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="app-shell">
+  <main class="app-main lockable-zone">
+    <div class="toolbar">
+      <span class="save-status" id="saveStatus">—</span>
+    </div>
+
+    <div class="card">
+      <div class="card-title">4.1 · Datos generales del proyecto</div>
+      <div id="general" class="section-grid"></div>
+      <div class="card-title" style="margin-top:22px;">Foto de portada <span class="hint">Se muestra en el Dashboard</span></div>
+      <div id="fotoInmueble" class="photo-upload"></div>
+      <div class="card-title" style="margin-top:22px;">Equipo del proyecto</div>
+      <div id="equipo" class="section-grid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        4.3 · Unidades y precio de venta esperado
+        <button class="btn btn-primary btn-sm" id="btnAddTipologia">+ Agregar tipología</button>
+        <span class="hint">Precio $/m² Mercado viene del <a href="mercado.html" id="linkEstudioMercado">Estudio de Mercado</a>. Si Arquitectura captura su propio precio, ese es el que se usa en los cálculos.</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="tablaTipologias">
+          <thead>
+            <tr>
+              <th>Tipología</th>
+              <th class="col-narrow">No. deptos</th>
+              <th class="col-narrow">m² / depto</th>
+              <th class="col-narrow">Precio $/m² Mercado</th>
+              <th class="col-narrow">Precio $/m² Arquitectura</th>
+              <th>Valor total</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tbodyTipologias"></tbody>
+        </table>
+      </div>
+      <div class="section-grid" style="margin-top:16px;" id="resumenVentas"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">4.4 · Costos de construcción</div>
+      <div id="costos" class="section-grid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">4.6 · Desglose auxiliar de Gastos Operativos</div>
+      <div id="desglose" class="section-grid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">4.5 · Gastos operativos</div>
+      <div id="gastos" class="section-grid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">4.8 · Cronograma y supuestos</div>
+      <div id="cronograma" class="section-grid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        4.9 · Cronograma detallado (Gantt)
+        <button class="btn btn-primary btn-sm" id="btnAddTarea">+ Agregar tarea</button>
+      </div>
+      <p class="hint" style="color:var(--ink-400); font-size:0.82rem; margin-bottom:16px;">
+        Semana 1 a 48 (12 meses × 4 semanas). Este cronograma alimenta la gráfica tipo Gantt del Dashboard.
+      </p>
+      <div class="table-wrap">
+        <table class="data-table" id="tablaGantt">
+          <thead>
+            <tr>
+              <th>Fase</th>
+              <th>Concepto</th>
+              <th class="col-narrow">Área</th>
+              <th class="col-narrow">Semana inicio</th>
+              <th class="col-narrow">Duración (semanas)</th>
+              <th class="col-narrow">Semana fin</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tbodyGantt"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">4.7 · Resultados principales <span class="hint">Solo lectura — se actualizan automáticamente</span></div>
+      <div id="resultados" class="metric-grid"></div>
+      <div style="margin-top:10px;"><a href="index.html" id="linkDashboard">Ver dashboard ejecutivo completo →</a></div>
+    </div>
+
+    <div id="legendHost"></div>
+  </main>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="js/firebase-init.js"></script>
+<script src="js/ui-common.js"></script>
+<script src="js/data.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/ui-formulario.js"></script>
+</body>
+</html>

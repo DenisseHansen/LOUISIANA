@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Resumen — LOUISIANA 203</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="app-shell">
+  <main class="app-main">
+    <div class="dash-header">
+      <div>
+        <h1 id="dhNombre">LOUISIANA 203</h1>
+        <div class="addr" id="dhDireccion">—</div>
+      </div>
+      <div class="badge" id="dhBadge">RENOVA</div>
+    </div>
+
+    <div class="card hero-card">
+      <div class="hero-photo-wrap">
+        <img class="hero-photo" id="heroPhoto" alt="Foto del inmueble" />
+        <div class="hero-photo-empty" id="heroPhotoEmpty">Sin foto capturada — súbela en Captura del proyecto → 4.1</div>
+        <div class="hero-overlay">
+          <div class="hero-address" id="heroAddress"></div>
+          <div class="hero-stats" id="heroStats"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="card breakdown-card">
+      <div class="breakdown-header">
+        <span class="breakdown-title">Desglose de Inversión &amp; Ganancia</span>
+        <div class="breakdown-total">
+          <div class="label">Precio de venta proyectado</div>
+          <div class="value" id="bkTotal">$0</div>
+        </div>
+      </div>
+      <div id="breakdownRows"></div>
+    </div>
+
+    <div class="card-title" style="margin: 0 4px 12px;">Métricas adicionales de decisión</div>
+    <div class="metric-grid" id="metricGrid"></div>
+
+    <div class="chart-grid">
+      <div class="chart-card">
+        <div class="card-title">Margen vs Rendimiento vs ROI <span class="hint">3 métricas, 3 bases distintas</span></div>
+        <div id="chartMetricas"></div>
+      </div>
+      <div class="chart-card">
+        <div class="card-title">
+          Precio $/m² por tipología — modelo vs mercado
+          <span class="hint">Detecta si un precio quedó desactualizado frente al estudio de mercado</span>
+        </div>
+        <div id="chartTipologias"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        Cronograma — puntos principales
+        <span class="hint">Detalle completo en la pestaña <a href="cronograma.html" id="linkCronograma">Cronograma</a></span>
+      </div>
+      <div id="chartGanttResumen"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Equipo del proyecto</div>
+      <div class="team-grid" id="teamGrid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Ubicación</div>
+      <p id="locInfo"></p>
+      <div class="map-embed" id="mapEmbed"></div>
+    </div>
+  </main>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="js/firebase-init.js"></script>
+<script src="js/ui-common.js"></script>
+<script src="js/data.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/ui-dashboard.js"></script>
+</body>
+</html>

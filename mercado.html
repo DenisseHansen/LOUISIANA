@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Estudio de Mercado — LOUISIANA 203</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="app-shell">
+  <main class="app-main">
+    <div class="card">
+      <div class="card-title">
+        Estudio de Mercado (Comparables)
+        <span class="hint" id="saveStatus">—</span>
+      </div>
+      <p class="hint" style="color:var(--ink-400); font-size:0.82rem; margin-bottom:16px;">
+        Un estudio por cada tipología de departamento + uno para el edificio completo.
+        El <strong>Valor $/m²</strong> calculado aquí alimenta automáticamente el "Precio de venta por m²"
+        de esa tipología en el formulario de captura.
+      </p>
+      <div class="tab-row" id="tabRow"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Resumen — Valor $/m² y Valor Estimado por tipología</div>
+      <div class="table-wrap">
+        <table class="data-table" id="tablaResumenTipologias">
+          <thead>
+            <tr>
+              <th>Tipología</th>
+              <th class="col-narrow">Valor $/m²</th>
+              <th>Valor Estimado</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyResumenTipologias"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="market-result">
+      <div class="stat">
+        <div class="label">Valor $/m² (promedio ponderado por m²) — <span id="marketResultTipo"></span></div>
+        <div class="value big" id="resValorM2">$0</div>
+      </div>
+      <div class="stat">
+        <div class="label">Valor Estimado del Inmueble (sujeto)</div>
+        <div class="value" id="resValorEstimado">$0</div>
+      </div>
+    </div>
+
+    <div class="card lockable-zone">
+      <div class="card-title">Inmueble sujeto</div>
+      <div id="encabezado" class="section-grid"></div>
+    </div>
+
+    <div class="card lockable-zone">
+      <div class="card-title">
+        Comparables
+        <button class="btn btn-primary btn-sm" id="btnAddComp">+ Agregar comparable</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="tablaComparables">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Dirección</th>
+              <th class="col-narrow">Terreno m²</th>
+              <th class="col-narrow">Constr. m²</th>
+              <th class="col-narrow">Hab</th>
+              <th class="col-narrow">Baños</th>
+              <th class="col-narrow">Est.</th>
+              <th>Amenidades</th>
+              <th class="col-narrow">Valor actual</th>
+              <th class="col-narrow">Mantenimiento</th>
+              <th>Notas</th>
+              <th>Enlace</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tbodyComparables"></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="2">Promedios / Moda</td>
+              <td class="num" id="totalTerrenoM2" title="Promedio">0</td>
+              <td class="num" id="totalConstruccionM2" title="Promedio">0</td>
+              <td class="num" id="totalHabitaciones" title="Moda">0</td>
+              <td class="num" id="totalBanos" title="Moda">0</td>
+              <td class="num" id="totalEstacionamientos" title="Moda">0</td>
+              <td></td>
+              <td class="num" id="totalValorActual" title="Promedio">$0</td>
+              <td colspan="4"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="js/firebase-init.js"></script>
+<script src="js/ui-common.js"></script>
+<script src="js/data.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/ui-mercado.js"></script>
+</body>
+</html>
